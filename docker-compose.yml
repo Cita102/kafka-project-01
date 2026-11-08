@@ -1,0 +1,21 @@
+services:
+  mongodb:
+    image: 'mongo:7.0'
+    container_name: mongodb
+    networks:
+      - streaming-network
+    ports:
+      - '27018:27017'  # 27018 on the host: 27017 is often taken by a locally installed mongod
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: UnigapMongo@2024
+    volumes:
+      - mongo_data:/data/db
+
+networks:
+  streaming-network:
+    external: true
+
+volumes:
+  mongo_data:
+    driver: local
