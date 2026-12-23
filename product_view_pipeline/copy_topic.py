@@ -3,10 +3,10 @@ import logging
 
 from confluent_kafka import Consumer, KafkaError, Producer
 
-import config
+from product_view_pipeline import config
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-log = logging.getLogger("producer")
+log = logging.getLogger("copy_topic")
 
 
 def main():

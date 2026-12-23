@@ -1,4 +1,4 @@
-"""Settings for project_01, read from environment variables (see .env.example)."""
+"""Pipeline settings, read from environment variables (see .env.example)."""
 import os
 
 from dotenv import load_dotenv
@@ -28,8 +28,7 @@ def _kafka_client_config(prefix):
     return conf
 
 
-
-# Source Kafka cluster (provided by the course) -- read only, only needed by producer.py
+# Source Kafka cluster (provided by the course) -- read only, only needed by copy_topic.py
 def source_kafka_config():
     return _kafka_client_config("SOURCE")
 
@@ -38,7 +37,7 @@ SOURCE_TOPIC = _env("SOURCE_TOPIC", "product_view")
 SOURCE_GROUP_ID = _env("SOURCE_GROUP_ID", "project01-source-reader")
 
 
-# Our own Kafka cluster (docker compose in ../00-setup/kafka)
+# Our own Kafka cluster
 def target_kafka_config():
     return _kafka_client_config("TARGET")
 

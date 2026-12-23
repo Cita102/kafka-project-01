@@ -5,10 +5,10 @@ import logging
 from confluent_kafka import Consumer, KafkaError
 from pymongo import MongoClient, ReplaceOne
 
-import config
+from product_view_pipeline import config
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-log = logging.getLogger("consumer")
+log = logging.getLogger("load_mongo")
 
 
 def to_document(raw):
