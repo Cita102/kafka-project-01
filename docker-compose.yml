@@ -8,7 +8,7 @@ services:
       - '27018:27017'  # 27018 on the host: 27017 is often taken by a locally installed mongod
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: UnigapMongo@2024
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in .env}
     volumes:
       - mongo_data:/data/db
 

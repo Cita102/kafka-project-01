@@ -47,7 +47,7 @@ TARGET_TOPIC = _env("TARGET_TOPIC", "product_view")
 TARGET_GROUP_ID = _env("TARGET_GROUP_ID", "project01-mongo-writer")
 
 # MongoDB
-MONGO_URI = _env("MONGO_URI", "mongodb://root:UnigapMongo%402024@localhost:27018/?authSource=admin")
+MONGO_URI = _env("MONGO_URI")  # required: holds the password, so it has no default
 MONGO_DB = _env("MONGO_DB", "project_01")
 MONGO_COLLECTION = _env("MONGO_COLLECTION", "product_view")
 

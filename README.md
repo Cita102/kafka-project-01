@@ -18,7 +18,8 @@ source Kafka (provided)  --producer.py-->  our Kafka (topic product_view)  --con
 docker network create streaming-network --driver bridge
 (cd ../00-setup/kafka && docker compose up -d)
 
-# MongoDB (published on host port 27018, because 27017 is often taken by a local mongod)
+# MongoDB: create .env first (see 2. Install), docker compose reads MONGO_ROOT_PASSWORD from it
+# (published on host port 27018, because 27017 is often taken by a local mongod)
 docker compose up -d
 ```
 
@@ -28,8 +29,10 @@ docker compose up -d
 python -m venv .venv
 .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # then fill in SOURCE_* with the values sent by the course
+cp .env.example .env          # then fill in SOURCE_*, TARGET_* and the MongoDB password
 ```
+
+`.env` is ignored by git. Never commit it.
 
 Check connectivity to the source brokers with `telnet HOST PORT` before running.
 
@@ -55,6 +58,6 @@ Stop either one with `Ctrl+C`; it flushes and commits before exiting.
 - MongoDB:
 
 ```shell
-docker exec mongodb mongosh -u root -p "UnigapMongo@2024" --authenticationDatabase admin \
-  --eval 'db.getSiblingDB("project_01").product_view.countDocuments()'
+docker exec mongodb sh -c 'mongosh -u root -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin \
+  --eval "db.getSiblingDB(\"project_01\").product_view.countDocuments()"'
 ```
