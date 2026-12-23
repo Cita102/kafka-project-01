@@ -2,8 +2,6 @@ services:
   mongodb:
     image: 'mongo:7.0'
     container_name: mongodb
-    networks:
-      - streaming-network
     ports:
       - '27018:27017'  # 27018 on the host: 27017 is often taken by a locally installed mongod
     environment:
@@ -12,9 +10,15 @@ services:
     volumes:
       - mongo_data:/data/db
 
-networks:
-  streaming-network:
-    external: true
+  # Optional single broker for trying the pipeline without a Kafka cluster of your own.
+  # Runs on the image's default config: PLAINTEXT, advertised as localhost:9092, topics auto-created.
+  # Start it with: docker compose --profile local-kafka up -d
+  kafka:
+    image: 'apache/kafka:3.9.0'
+    profiles:
+      - local-kafka
+    ports:
+      - '127.0.0.1:9092:9092'  # no authentication, so reachable from this machine only
 
 volumes:
   mongo_data:
